@@ -19,6 +19,7 @@ const POSTS: Post[] = [
     date: '2026-08-23',
     pdfUrl: '/post-files/how-much-data-do-you-need/how-much-data-do-you-need.pdf',
     contentUrl: '/post-files/how-much-data-do-you-need/how-much-data-do-you-need.html',
+    audioUrl: '/post-files/how-much-data-do-you-need/assets/how-much-data-do-you-need.mp3',
   },
   {
     id: 'ml-what-could-go-wrong',
