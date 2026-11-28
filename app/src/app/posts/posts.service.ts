@@ -28,6 +28,7 @@ const POSTS: Post[] = [
     date: '2026-09-06',
     pdfUrl: '/post-files/ml-what-could-go-wrong/ml-what-could-go-wrong.pdf',
     contentUrl: '/post-files/ml-what-could-go-wrong/ml-what-could-go-wrong.html',
+    audioUrl: '/post-files/ml-what-could-go-wrong/assets/ml-what-could-go-wrong.mp3',
   },
   {
     id: 'industrial-machine-learning',
