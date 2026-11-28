@@ -4,10 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository overview
 
-This is Markus Geipel's personal blog/GitHub Pages site (`mgeipel.github.io`). It has two independent parts:
-
-- **`app/`** — an Angular 22 application (the actual blog: post list + post detail pages) that is developed and tested here.
-- **`pages/`** — the static output actually served by GitHub Pages via `.github/workflows/deploy.yml`. It currently contains only a placeholder `index.html` ("Coming Soon"). **The Angular app in `app/` is not yet wired into the deploy workflow** — building `app/` does not currently produce what gets published. Don't assume changes to `app/` are live until the deploy step is updated to build and publish it.
+This is Markus Geipel's personal blog/GitHub Pages site (`mgeipel.github.io`). The site is the Angular 22 application in **`app/`** (post list + post detail pages). On every push to `main`, `.github/workflows/deploy.yml` builds `app/` and publishes `app/dist/app/browser` to GitHub Pages, with `index.html` copied to `404.html` as the SPA fallback.
 
 All Angular work happens inside `app/`; commands below assume `cd app` first (or pass `--path app` to `npm`/`ng` invocations from the repo root).
 
@@ -36,9 +33,10 @@ Routes are defined in [app.routes.ts](app/src/app/app.routes.ts), both lazy-load
 
 ### Post content model
 Posts are **not** individual routed/compiled Angular content — they're metadata + externally-hosted HTML/PDF:
-- [posts/post.model.ts](app/src/app/posts/post.model.ts) defines the `Post` interface (`id`, `title`, `description`, `date`, `pdfUrl`, `contentUrl`).
+- [posts/post.model.ts](app/src/app/posts/post.model.ts) defines the `Post` interface (`id`, `title`, `description`, `date`, `pdfUrl`, `contentUrl`, optional `audioUrl`).
 - [posts/posts.service.ts](app/src/app/posts/posts.service.ts) holds a hardcoded in-memory array of posts (no backend/CMS). Adding a post means adding an entry here.
 - `contentUrl`/`pdfUrl` point into `app/public/post-files/` (e.g. `agentic-coding.html`, `agentic-coding.pdf`) — pre-rendered article HTML and a PDF version, served as static assets.
+- Optional AI-generated narration goes in the post's folder as `assets/<id>.mp3` (mono, 48–64 kbps), committed to the repo with no Git LFS. Set `audioUrl` on that post only. `PostDetail` then shows a native `<audio controls controlslist="nodownload" preload="none">` labelled "AI generated audio". Posts without `audioUrl` show nothing.
 - `PostDetail` fetches the article body via `httpResource.text()` and renders it with `[innerHTML]` after `sanitizer.bypassSecurityTrustHtml()` — the content is trusted (authored by the site owner), not user input.
 - Because the article body isn't real Angular DOM, `PostDetail` manually wires up accessibility/interaction behavior after render (`afterRenderEffect`) — e.g. making SVG figures (`figure.tex-marginfigure svg`) keyboard-focusable and opening them in a lightbox `<dialog>` on click/Enter/Space via event delegation on the wrapping div, since individual `(click)` bindings aren't possible on non-Angular-rendered elements.
 

@@ -18,6 +18,12 @@
         >Download PDF</a
       >
     }
+    @if (post.audioUrl; as audioUrl) {
+      <figure class="post-detail-audio">
+        <figcaption>AI generated audio</figcaption>
+        <audio controls controlslist="nodownload" preload="none" [src]="audioUrl"></audio>
+      </figure>
+    }
     @if (content(); as html) {
       <div
         #contentEl

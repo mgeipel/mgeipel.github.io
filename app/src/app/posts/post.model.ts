@@ -6,4 +6,6 @@ export interface Post {
   date: string;
   pdfUrl: string;
   contentUrl: string;
+  /** AI-generated MP3 narration, e.g. '/post-files/<id>/<id>.mp3'. Omit if the post has no audio yet. */
+  audioUrl?: string;
 }

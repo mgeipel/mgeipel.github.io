@@ -37,6 +37,7 @@ const POSTS: Post[] = [
     date: '2026-11-11',
     pdfUrl: '/post-files/industrial-machine-learning/industrial-machine-learning.pdf',
     contentUrl: '/post-files/industrial-machine-learning/industrial-machine-learning.html',
+    audioUrl: '/post-files/industrial-machine-learning/assets/industrial-machine-learning.mp3',
   },
 ];
 
