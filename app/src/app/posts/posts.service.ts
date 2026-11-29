@@ -49,6 +49,7 @@ const POSTS: Post[] = [
     date: '2026-11-29',
     pdfUrl: '/post-files/types-of-agent-skills/types-of-agent-skills.pdf',
     contentUrl: '/post-files/types-of-agent-skills/types-of-agent-skills.html',
+    audioUrl: '/post-files/types-of-agent-skills/assets/types-of-agent-skills.mp3',
   },
 ];
 
