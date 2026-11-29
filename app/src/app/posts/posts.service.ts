@@ -41,6 +41,15 @@ const POSTS: Post[] = [
     contentUrl: '/post-files/industrial-machine-learning/industrial-machine-learning.html',
     audioUrl: '/post-files/industrial-machine-learning/assets/industrial-machine-learning.mp3',
   },
+  {
+    id: 'types-of-agent-skills',
+    title: 'Mind the Gap: Which Agent Skills Your Project Actually Needs',
+    description:
+      'Start from what your agent lacks, not from the skills on offer: knowledge, process, methodology and tool skills each fill a different gap, and some gaps are best left to the model.',
+    date: '2026-11-29',
+    pdfUrl: '/post-files/types-of-agent-skills/types-of-agent-skills.pdf',
+    contentUrl: '/post-files/types-of-agent-skills/types-of-agent-skills.html',
+  },
 ];
 
 @Injectable({ providedIn: 'root' })
