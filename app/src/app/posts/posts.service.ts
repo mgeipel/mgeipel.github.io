@@ -51,6 +51,15 @@ const POSTS: Post[] = [
     contentUrl: '/post-files/types-of-agent-skills/types-of-agent-skills.html',
     audioUrl: '/post-files/types-of-agent-skills/assets/types-of-agent-skills.mp3',
   },
+  {
+    id: 'agentic-dev-methodology',
+    title: 'New Agents Need New Processes',
+    description:
+      "Why agents haven't shown up in the productivity statistics yet: drop the practices built around human limits, keep the ones that manage complexity, and design new ones around what agents are good and bad at.",
+    date: '2026-12-12',
+    pdfUrl: '/post-files/agentic-dev-methodology/agentic-dev-methodology.pdf',
+    contentUrl: '/post-files/agentic-dev-methodology/agentic-dev-methodology.html',
+  },
 ];
 
 @Injectable({ providedIn: 'root' })
