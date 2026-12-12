@@ -59,6 +59,7 @@ const POSTS: Post[] = [
     date: '2026-12-12',
     pdfUrl: '/post-files/agentic-dev-methodology/agentic-dev-methodology.pdf',
     contentUrl: '/post-files/agentic-dev-methodology/agentic-dev-methodology.html',
+    audioUrl: '/post-files/agentic-dev-methodology/assets/agentic-dev-methodology.mp3',
   },
 ];
 
