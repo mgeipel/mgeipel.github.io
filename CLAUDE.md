@@ -34,7 +34,8 @@ Routes are defined in [app.routes.ts](app/src/app/app.routes.ts), both lazy-load
 ### Post content model
 Posts are **not** individual routed/compiled Angular content — they're metadata + externally-hosted HTML/PDF:
 - [posts/post.model.ts](app/src/app/posts/post.model.ts) defines the `Post` interface (`id`, `title`, `description`, `date`, `pdfUrl`, `contentUrl`, optional `audioUrl`).
-- [posts/posts.service.ts](app/src/app/posts/posts.service.ts) holds a hardcoded in-memory array of posts (no backend/CMS). Adding a post means adding an entry here.
+- [posts/posts.json](app/src/app/posts/posts.json) is the single source of post metadata (no backend/CMS); [posts/posts.service.ts](app/src/app/posts/posts.service.ts) imports it. Adding a post means adding an entry to `posts.json` only.
+- [scripts/generate-feeds.mjs](app/scripts/generate-feeds.mjs) generates `public/feed.xml` (RSS 2.0, with audio as `<enclosure>`) and `public/sitemap.xml` from `posts.json`. It runs automatically via `prestart`/`prebuild`/`prewatch` npm hooks (or `npm run generate:feeds`). Both outputs are git-ignored; never edit them by hand. Posts are dated midnight UTC in the feed.
 - `contentUrl`/`pdfUrl` point into `app/public/post-files/` (e.g. `agentic-coding.html`, `agentic-coding.pdf`) — pre-rendered article HTML and a PDF version, served as static assets.
 - Optional AI-generated narration goes in the post's folder as `assets/<id>.mp3` (mono, 48–64 kbps), committed to the repo with no Git LFS. Set `audioUrl` on that post only. `PostDetail` then shows a native `<audio controls controlslist="nodownload" preload="none">` labelled "AI generated audio". Posts without `audioUrl` show nothing.
 - `PostDetail` fetches the article body via `httpResource.text()` and renders it with `[innerHTML]` after `sanitizer.bypassSecurityTrustHtml()` — the content is trusted (authored by the site owner), not user input.

@@ -29,11 +29,10 @@
   font-weight: 600;
 }
 
-.toolbar-linkedin {
+.toolbar-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-inline-start: auto;
   color: var(--color-text-muted);
   border-radius: 50%;
 
@@ -41,6 +40,10 @@
   &:focus-visible {
     color: var(--color-accent);
   }
+}
+
+.toolbar-rss {
+  margin-inline-start: auto;
 }
 
 .content {

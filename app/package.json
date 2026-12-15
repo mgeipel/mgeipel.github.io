@@ -3,6 +3,11 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "generate:feeds": "node scripts/generate-feeds.mjs",
+    "prestart": "npm run generate:feeds",
+    "prestart:devcontainer": "npm run generate:feeds",
+    "prebuild": "npm run generate:feeds",
+    "prewatch": "npm run generate:feeds",
     "start": "ng serve",
     "start:devcontainer": "ng serve --host 0.0.0.0 --poll 2000",
     "build": "ng build",
